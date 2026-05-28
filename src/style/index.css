@@ -1,0 +1,193 @@
+/* src/style/index.css */
+
+/* Reset styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================
+   ✅ Default: Dark Theme Variables
+   ============================ */
+:root {
+  --bg-color: #121212;
+  --text-color: #f5f5f5;
+
+  --nav-bg: #2e2e2e;
+  --nav-text: #ffffff;
+  --nav-hover: #4ade80;
+
+  --card-bg: #1f2937;
+  --card-text: #f5f5f5;
+
+  --footer-bg: #1f1f1f; /* ✅ Added missing footer background */
+  --footer-text: #9ca3af;
+
+  /* Accent colors */
+  --accent-color: #4ade80;
+  --accent-hover: #22c55e;
+  --danger-color: #ef4444;
+  --danger-hover: #dc2626;
+}
+
+/* ============================
+   ✅ Light Theme Variables (Overrides)
+   ============================ */
+body[data-theme='light'] {
+  --bg-color: #f9fafb;
+  --text-color: #1f2937;
+
+  --nav-bg: #ffffff;
+  --nav-text: #1f2937;
+  --nav-hover: #2563eb;
+
+  --card-bg: #f1f5f9;
+  --card-text: #1f2937;
+
+  --footer-bg: #e5e7eb;
+  --footer-text: #374151;
+
+  --accent-color: #2563eb;
+  --accent-hover: #1e40af;
+  --danger-color: #dc2626;
+  --danger-hover: #b91c1c;
+}
+
+/* ============================
+   ✅ Base Body Styles
+   ============================ */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================
+   ✅ Links
+   ============================ */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ============================
+   ✅ Navbar Styles
+   ============================ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--nav-bg);
+  color: var(--nav-text);
+}
+
+.navbar .links a {
+  margin-right: 1rem;
+  color: var(--nav-text);
+}
+
+.navbar .links a:hover {
+  color: var(--nav-hover);
+}
+
+.navbar .theme-toggle button {
+  margin-left: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--nav-text);
+  background: transparent;
+  color: var(--nav-text);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar .theme-toggle button.active {
+  background-color: var(--nav-hover);
+  color: #ffffff;
+  border-color: var(--nav-hover);
+}
+
+/* ============================
+   ✅ Footer Styles
+   ============================ */
+footer {
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  text-align: center;
+  padding: 1rem;
+  margin-top: auto;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================
+   ✅ Blog Page Specific Styles
+   ============================ */
+
+.blog-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.blog-header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 0.6rem;
+  color: var(--text-color); /* ✅ Use --text-color for automatic dark/light mode */
+}
+
+.blog-header p {
+  color: var(--footer-text);  /* ✅ or use var(--text-color) if you want full brightness */
+  font-size: 1.15rem;
+}
+
+.blog-card {
+  background-color: var(--card-bg);
+  color: var(--card-text);
+  border-radius: 10px;
+  padding: 1.5rem;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.blog-card:hover {
+  transform: translateY(-5px);
+  background-color: var(--nav-bg);
+}
+
+.blog-date {
+  color: var(--footer-text);
+  font-size: 0.9rem;
+}
+
+.read-more {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  padding: 0.4rem 1.2rem;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.read-more:hover {
+  background-color: var(--accent-hover);
+}
+
+.blog-content {
+  color: var(--text-color);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+/* Responsive Blog Header */
+@media (max-width: 600px) {
+  .blog-header h1 {
+    font-size: 2rem;
+  }
+}
